@@ -309,7 +309,7 @@ const show = (i) => {
   let cur = null; for (const s of secs) if (slides.findIndex((x) => x.id === s.dataset.to) <= i) cur = s;
   secs.forEach((s) => (s === cur ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current')));
   if (location.hash.slice(1) !== slides[i].id) history.replaceState(null, '', '#' + slides[i].id);
-  if (i < 3 && !$('proto').src) $('proto').src = '../prototype/index.html';
+  if (i < 3 && !$('proto').src) $('proto').src = '../prototype/index.html?v=' + Date.now();
 };
 let aim = null; // where a button or key is taking us, so passing slides don't count
 const go = (i, jump) => {
