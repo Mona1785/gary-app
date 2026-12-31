@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gary’s StrideOne presentation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--ink:#192324;--lime:#EBFFAB;--paper:#F1F1ED;--green:#3B5F50;--bar:60px;--pad:clamp(18px,4.4vw,72px);--ar:2.164}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--ink);color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.big{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,104px)}
+h2{font-size:clamp(30px,3.7vw,60px)}
+h3{font-size:clamp(22px,2.1vw,34px);line-height:1.12}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2F6FDE;outline-offset:3px}
+
+/* the deck: one slide per screen, moved sideways */
+#deck{height:calc(100dvh - var(--bar));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:clamp(20px,4.6vh,52px) var(--pad);background:var(--paper);display:flex;flex-direction:column}
+.ink{background:var(--ink);color:#fff}
+.lime{background:var(--lime)}
+
+/* the bar under the deck */
+#bar{height:var(--bar);display:flex;align-items:center;gap:6px;padding:0 var(--pad);background:var(--ink);color:#fff;border-top:1px solid #ffffff24}
+#bar button{height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:#C9D3CF;font-weight:500;font-size:15px;white-space:nowrap}
+#bar button:hover{color:#fff}
+#bar [aria-current]{color:var(--lime)}
+#bar .sp{flex:1}
+#bar output{font-size:15px;color:#C9D3CF;padding:0 8px;font-variant-numeric:tabular-nums}
+#bar .go{width:44px;padding:0;display:grid;place-items:center;border:1.5px solid #ffffff66;color:#fff}
+#bar .next{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+#bar .next:hover{color:var(--ink)}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* a screen you can open */
+.shot{display:block;flex:none;height:var(--h);width:calc(var(--h)/var(--ar));padding:0;border:0;border-radius:calc(var(--h)*.05);overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 14px 34px -14px #19232466;transition:transform .2s ease}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot:hover{transform:translateY(-5px)}
+.ink .shot{box-shadow:none}
+.row{display:flex;gap:var(--g,20px)}
+figure{flex:none}
+figcaption{margin-top:12px;font-size:16px;line-height:1.25}
+.row figure{width:calc(var(--h)/var(--ar))}
+
+#screens{position:relative}
+
+/* cover */
+#start{flex-direction:row;align-items:center;justify-content:space-between;gap:4vw;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 78% 50%,#6FAA9155,transparent 70%),var(--ink)}
+#start div{max-width:12em;flex:1 1 auto;font-size:clamp(42px,6.4vw,104px)}
+#start p{margin-top:28px;font-size:clamp(18px,1.6vw,24px);color:#C9D3CF}
+#start img{flex:none;width:min(34vw,410px);aspect-ratio:390/900;align-self:flex-start;margin-top:3vh;object-fit:cover;object-position:top;border:12px solid #050707;border-radius:58px;box-shadow:0 0 0 2px #6d7472;display:block}
+
+/* prototype */
+#prototype{padding:0;background:var(--lime);overflow:hidden}
+#prototype iframe{flex:1;width:100%;border:0;display:block}
+
+/* research */
+.two{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px);margin-top:clamp(18px,3.4vh,36px);min-height:0}
+.side{border-radius:28px;padding:clamp(18px,2.8vw,44px);padding-bottom:0;display:flex;justify-content:space-between;gap:24px;background:#fff;overflow:hidden;min-height:0}
+.side.on{background:var(--lime)}
+.side p{font-size:clamp(17px,1.4vw,22px);margin-bottom:10px}
+.side h3{font-size:clamp(34px,4.2vw,70px);line-height:1}
+.side .shot{width:min(46%,300px);height:auto;align-self:stretch;border-radius:28px 28px 0 0}
+.side .shot{display:flex;align-items:flex-start}.side .shot img{height:auto;min-height:100%}
+.foot{margin-top:clamp(14px,2.4vh,24px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-size:16px}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 32px;border-radius:32px;background:var(--ink);color:#fff;font-size:21px;font-weight:600;text-decoration:none}
+.cta svg{width:24px;height:24px;fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.cta:hover svg{transform:translateX(5px)}
+
+/* a learning and what it changed */
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:0;overflow:hidden}
+.learn>div{padding:clamp(20px,4.6vh,52px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:24px;height:100%}
+.learn>.did{background:var(--ink);color:#fff}
+.learn .tag{font-size:17px;font-weight:600;margin-bottom:12px}
+.learn .did .tag{color:var(--lime)}
+.learn .did{padding-bottom:0;position:relative}
+.learn .did .shot{flex:1 1 0;min-height:0;height:auto;width:min(30vw,390px);align-self:center;border-radius:40px 40px 0 0;box-shadow:0 0 0 10px #050707,0 0 0 12px #6d7472}
+.learn .did .shot img{height:auto}
+.three{--h:min(calc(100dvh - 400px),calc((50vw - 2*var(--pad) - 32px)/3*var(--ar)));--g:16px}
+.bars{display:grid;gap:26px}
+.bars p{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.bars b{font:500 clamp(48px,6.4vw,104px)/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.04em}
+.bars i{display:block;height:26px;border-radius:13px;background:#A9B3A8;margin-top:8px}
+.bars .hi i{background:var(--green)}
+.src{font-size:16px}
+
+/* directions */
+.pickers{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(18px,3.4vh,36px);min-height:0}
+.pickers button{border:0;border-radius:28px;background:#fff;padding:clamp(18px,2.2vw,34px) clamp(18px,2.2vw,34px) 0;text-align:left;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.pickers img{width:min(100%,46vh);margin:0 auto;border-radius:26px 26px 0 0;box-shadow:0 0 0 1px #1923241f,0 14px 34px -14px #19232466;flex:none;height:auto}
+.sub{font-size:clamp(18px,1.6vw,25px);line-height:1.3;margin-top:8px}
+.pickers span{display:block}.pickers span span{margin-top:8px;font-size:clamp(17px,1.3vw,20px);line-height:1.3}
+.dir{--h:min(calc(100dvh - 404px),calc((100vw - 2*var(--pad) - 190px)/5*var(--ar)));gap:clamp(14px,2.8vh,28px)}
+.dir .row{justify-content:space-between;align-items:flex-start;--g:16px;margin:auto 0}
+.dir .fin{background:var(--ink);color:#fff;padding:18px;margin:-18px 0;border-radius:26px;width:calc(var(--h)/var(--ar) + 36px)}
+.dir .fin .shot{box-shadow:none}
+.dir .fin figcaption{color:var(--lime);font-weight:600}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px)}
+.verdict p{font:500 clamp(19px,1.75vw,28px)/1.2 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
+.verdict span{display:block;font:600 16px/1.3 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--green);margin-bottom:5px}
+
+/* AI */
+.ai{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px);margin-top:clamp(18px,4vh,44px)}
+.ai div{border-top:2px solid var(--ink);padding-top:16px}
+.ai ul{list-style:none;margin:20px 0 0;padding:0}
+.ai li{font:500 clamp(22px,2.7vw,44px)/1.1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.02em;padding:.45em 0}
+
+/* every screen, grouped by stage. The slide scrolls and the stage buttons stay on top */
+#screens{display:block;padding-top:0}
+.top{position:sticky;top:0;z-index:2;background:var(--ink);padding:clamp(16px,3.4vh,34px) 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.top nav{display:flex;flex-wrap:wrap;gap:8px}
+.top nav button{min-height:44px;padding:0 16px;border:1.5px solid #ffffff59;border-radius:22px;background:none;font-size:16px;font-weight:500}
+.top nav button:hover{border-color:#fff}
+.top nav [aria-current]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.group{padding:14px 0 34px}
+.group h3{margin-bottom:16px;color:var(--lime)}
+.wall{--w:calc((100vw - 2*var(--pad) - 9*16px - 1px)/10);--h:calc(var(--w)*var(--ar));display:grid;grid-template-columns:repeat(10,var(--w));gap:22px 16px}
+.wall figcaption{font-size:15px;line-height:1.25;margin-top:9px;color:#DCE3E0}
+
+/* the zoom view */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101718;color:#fff;overflow:hidden}
+#view{position:absolute;inset:0 0 72px;overflow:hidden;touch-action:none;cursor:zoom-in}
+#view.in{cursor:grab}#view.in:active{cursor:grabbing}
+#view img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;border-radius:20px;max-width:none}
+#tools{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-top:1px solid #ffffff24;background:var(--ink)}
+#tools p{flex:1;font-size:17px;font-weight:500}
+#tools button{min-width:44px;height:44px;padding:0 12px;border:1.5px solid #ffffff66;border-radius:22px;background:none;font-size:20px;line-height:1}
+#tools .x{background:var(--lime);border-color:var(--lime);color:var(--ink);font-size:16px;font-weight:600;padding:0 20px}
+#tools output{min-width:52px;text-align:center;font-size:15px;color:#C9D3CF}
+
+@media(max-width:900px){#bar{padding:0 12px;gap:2px}#bar .sec{padding:0 8px;font-size:14px}h2{font-size:clamp(26px,3.7vw,60px)}.wall{--w:calc((100vw - 2*var(--pad) - 5*16px - 1px)/6);grid-template-columns:repeat(6,var(--w))}}
+@media(max-width:680px){
+ #bar button.sec{display:none}
+ #bar{padding:0 14px}
+ #start{flex-direction:column;justify-content:flex-start;align-items:flex-start}
+ #start div{flex:none}
+ #start img{width:56vw;margin:0 auto;align-self:center;border-width:8px;border-radius:40px}
+ .two,.verdict,.ai{grid-template-columns:minmax(0,1fr);flex:none}
+ .learn{overflow-y:auto;display:block}.learn>div{height:auto}
+ .three{--h:calc((100vw - 2*var(--pad) - 32px)/3*var(--ar))}
+ .learn .did .shot{flex:none;width:72vw;height:120vw}
+ .pickers{grid-template-columns:1fr;flex:none}.pickers button{height:290px}
+ .dir{--h:calc((100vw - 2*var(--pad) - 16px)/2*var(--ar))}
+ .dir .row{flex-wrap:wrap;margin:0}.dir .fin{margin:0;width:100%}
+ .wall{--w:calc((100vw - 2*var(--pad) - 32px - 1px)/3);grid-template-columns:repeat(3,var(--w))}
+ .top{flex-wrap:nowrap;flex-direction:column;align-items:stretch}.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav button{flex:none}
+ .side{height:300px}.side .shot{width:44%}.cta{width:100%;justify-content:center;font-size:19px}
+ #tools .z{display:none}
+}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}}
+</style>
+</head>
+<body>
+<main id="deck" tabindex="-1">
+
+<section class="slide ink" id="start" aria-label="Start">
+ <div><h1>Keeping Gary going between tests</h1><p>Product design task for Stride<br>Mona</p></div>
+ <img src="img/app-gut.webp" alt="Gary’s home screen, showing a BioAge of 62 and today’s plan">
+</section>
+
+<section class="slide" id="prototype" aria-label="The solution: clickable prototype">
+ <iframe id="proto" title="Clickable prototype of Gary’s StrideOne app" allow="microphone; autoplay"></iframe>
+</section>
+
+<section class="slide" id="research" aria-label="Research in short">
+ <h2>An age score isn’t enough. Habits bring people back.</h2>
+ <div class="two">
+  <div class="side"><div><p>Testing memberships</p><h3>A score</h3></div><!--c-function|Function Health|bare--></div>
+  <div class="side on"><div><p>Habit apps</p><h3>A reason to come back</h3></div><!--c-hinge2|Hinge Health|bare--></div>
+ </div>
+ <p class="foot"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8663444/">Age scores: review of 16 studies</a><a class="cta" href="../research/">See full research<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</section>
+
+<section class="slide learn" id="range" aria-label="Learning: show a range">
+ <div><div><p class="tag">I learned</p><h2>Other apps show one exact age</h2></div>
+  <div class="row three"><!--c-function|Function Health--><!--c-inside|InsideTracker--><!--c-whoop|WHOOP--></div></div>
+ <div class="did"><div><p class="tag">So I designed</p><h2>A range that narrows with each test</h2></div><!--app-blood--></div>
+</section>
+
+<section class="slide learn" id="family" aria-label="Learning: family helps">
+ <div><div><p class="tag">I learned</p><h2>Families help people stick at it</h2></div>
+  <div class="bars"><div class="hi"><p><span>With family, in a game</span><b>53%</b></p><i style="width:53%"></i></div><div><p><span>With feedback only</span><b>32%</b></p><i style="width:32%"></i></div><p>Days people hit their step goal</p></div>
+  <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5710273">Trial of 94 families</a></p></div>
+ <div class="did"><div><p class="tag">So I designed</p><h2>A kids’ view of his effort, not his results</h2></div><!--app-katie--></div>
+</section>
+
+<section class="slide" id="directions" aria-label="Three directions">
+ <h2>I explored 3 directions</h2>
+ <div class="pickers">
+  <button type="button" data-to="pick"><span><h3>Concept 1</h3><span>Pick up to three changes and see what they could do</span></span><img src="img/pick-2.webp" alt=""></button>
+  <button type="button" data-to="number"><span><h3>Concept 2</h3><span>See what’s adding years to his BioAge</span></span><img src="img/number-1.webp" alt=""></button>
+  <button type="button" data-to="knees"><span><h3>Concept 3</h3><span>Start from a worry and see if his results explain it</span></span><img src="img/knees-1.webp" alt=""></button>
+ </div>
+</section>
+
+<section class="slide dir" id="pick" aria-label="Concept 1">
+ <div><h2>Concept 1</h2><p class="sub">Pick up to three changes and see what they could do</p></div>
+ <div class="row"><!--pick-1|His BioAge--><!--pick-2|Pick up to three--><!--pick-3|What they could do--><!--pick-4|His plan--><!--app-approved|In the final design|fin--></div>
+ <div class="verdict"><p><span>Why not this one</span>It needs every test back. Gary has only done his DNA.</p><p><span>What I kept</span>Three small changes he can swap.</p></div>
+</section>
+
+<section class="slide dir" id="number" aria-label="Concept 2">
+ <div><h2>Concept 2</h2><p class="sub">See what’s adding years to his BioAge</p></div>
+ <div class="row"><!--number-1|Why 62?--><!--number-2|One result explained--><!--number-3|What he can’t change--><!--number-4|After the retest--><!--app-why|In the final design|fin--></div>
+ <div class="verdict"><p><span>Why not this one</span>It explains well, but gives him no reason to open it next week.</p><p><span>What I kept</span>The breakdown, one tap from his BioAge.</p></div>
+</section>
+
+<section class="slide dir" id="knees" aria-label="Concept 3">
+ <div><h2>Concept 3</h2><p class="sub">Start from a worry and see if his results explain it</p></div>
+ <div class="row"><!--knees-1|Start from a worry--><!--knees-2|A likely link--><!--knees-3|No link found--><!--knees-4|A sensitive one--><!--app-chat|In the final design|fin--></div>
+ <div class="verdict"><p><span>Why not this one</span>Once his question is answered, it goes quiet.</p><p><span>What I kept</span>Starting from what bothers him.</p></div>
+</section>
+
+<section class="slide lime" id="ai" aria-label="Where I used AI">
+ <h2>Where I used AI</h2>
+ <div class="ai">
+  <div><h3>Claude</h3><ul><li>Researched competitors</li><li>Drafted the first ideas</li><li>Built the screens and prototype</li></ul></div>
+  <div><h3>Me</h3><ul><li>One home screen for every stage</li><li>Confidence in his BioAge</li><li>How the kids’ view works</li><li>An expert behind every plan</li></ul></div>
+ </div>
+ <p>Gary’s results are made up for this task.</p>
+</section>
+
+<section class="slide ink" id="screens" aria-label="Questions, and every screen">
+ <div class="top"><h2>Questions?</h2><nav aria-label="Stages"><button type="button" data-g="0">Joins</button><button type="button" data-g="1">Talks</button><button type="button" data-g="2">Priya’s check</button><button type="button" data-g="3">Starts his plan</button><button type="button" data-g="4">Results</button><button type="button" data-g="5">Five weeks on</button><button type="button" data-g="6">Family</button><button type="button" data-g="7">Retest</button></nav></div>
+ <div class="group" id="g0"><h3>Joins</h3><div class="wall"><!--app-join|Opens the app--><!--j-apple|Signing in with Apple--><!--j-email|Sign in--><!--j-num|Number keyboard--><!--j-emailno|Email needs a check--><!--j-code|Enter the code--><!--j-text|Code arrives by text--><!--j-codeno|Code too short--><!--j-again|New code sent--><!--j-new|Continue with email--><!--j-newcode|Already has an account--><!--j-dna|DNA already in--><!--j-what|What he gets--></div></div>
+ <div class="group" id="g1"><h3>Talks</h3><div class="wall"><!--app-start|Welcome--><!--t-ask|First question--><!--t-listen|Listening--><!--t-heard|Hears his answer--><!--t-think|Thinking--><!--t-type|Typing instead--><!--t-next|Next question--><!--t-fail|Didn’t go through--><!--t-help|Needs help first--><!--t-draft|Building his plan--><!--t-recap|What it heard--><!--t-edit|Changing an answer--></div></div>
+ <div class="group" id="g2"><h3>Priya’s check</h3><div class="wall"><!--app-priya|Plan goes to Priya--><!--app-first|Waiting for his plan--><!--f-done|First task ticked--><!--f-told|What he told us--><!--f-note|Note for Priya--><!--u-sure|How sure we are--><!--app-approved|Plan approved--><!--a-note|Priya’s reply to his note--><!--a-swap|A change swapped--></div></div>
+ <div class="group" id="g3"><h3>Starts his plan</h3><div class="wall"><!--app-dna|First day--><!--d-done|Task and mood logged--><!--d-blood|About the blood test--><!--d-gut|About the gut test--><!--r-dna|DNA results--><!--r-caff|Caffeine--><!--c-first|First call--><!--c-pick|Choosing what to discuss--><!--app-waiting|Two weeks in--><!--w-mood|Today’s mood added--></div></div>
+ <div class="group" id="g4"><h3>Results</h3><div class="wall"><!--app-blood|Blood test done--><!--r-blood|Blood results--><!--r-sofar|Results so far--><!--app-gut|Gut test done--><!--r-gut|Gut results--><!--r-why|Why 62?--><!--r-d1|Cholesterol--><!--r-ask|Added to his call--><!--r-d2|Blood sugar--><!--r-d3|Inflammation--><!--r-d4|Genes--><!--r-d5|Liver and kidneys--><!--r-d6|Gut bacteria--></div></div>
+ <div class="group" id="g5"><h3>Five weeks on</h3><div class="wall"><!--app-plan|Home--><!--p-march|Aim for March--><!--p-done|Today’s tasks done--><!--p-plan|6-month plan--><!--p-plan2|Plan: March call--><!--p-plan3|Plan: exercises--><!--p-plan4|Plan: retest--><!--p-calls|March call--><!--u-home|Profile--><!--u-me|My details--><!--u-mem|Membership--><!--u-data|Who sees my data--></div></div>
+ <div class="group" id="g6"><h3>Family</h3><div class="wall"><!--s-share|Choosing what to share--><!--s-one|Only Katie--><!--s-all|Sharing everything--><!--s-home|Shared with both--><!--s-stop|Changing or stopping--><!--app-katie|Kids’ view--><!--k-pick|Another message--><!--k-sent|WhatsApp nudge--><!--k-call|Calling instead--><!--k-four|After he ticks today--><!--k-all|If he shares everything--><!--k-few|If he shares less--></div></div>
+ <div class="group" id="g7"><h3>Retest</h3><div class="wall"><!--app-retest|New BioAge--><!--x-why|Why 60?--><!--x-chol|Cholesterol now--><!--x-sugar|Blood sugar now--><!--x-inflam|Inflammation now--><!--x-focus|What next?--><!--x-picked|Next focus chosen--><!--x-plan|Next 6 months--><!--x-calls|Retest call--></div></div>
+</section>
+</main>
+
+<nav id="bar" aria-label="Slides">
+ <button type="button" class="sec" data-to="prototype">Solution</button>
+ <button type="button" class="sec" data-to="research">Research</button>
+ <button type="button" class="sec" data-to="directions">Directions</button>
+ <button type="button" class="sec" data-to="ai">AI</button>
+ <button type="button" class="sec" data-to="screens">All screens</button>
+ <span class="sp"></span>
+ <output id="count"></output>
+ <button type="button" class="go" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button type="button" class="go" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button type="button" class="go next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<dialog id="zoom" aria-label="Screen close up">
+ <div id="view"><img id="big" alt="" draggable="false"></div>
+ <div id="tools">
+  <p id="cap"></p>
+  <button type="button" id="zp" aria-label="Previous screen">‹</button><button type="button" id="zn" aria-label="Next screen">›</button>
+  <button type="button" class="z" id="zo" aria-label="Zoom out">−</button><output class="z" id="pc"></output><button type="button" class="z" id="zi" aria-label="Zoom in">+</button>
+  <button type="button" class="x" id="zx">Close</button>
+ </div>
+</dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const deck = $('deck'), slides = [...document.querySelectorAll('.slide')];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- Screens. In the slides, <!--file|caption|class--> becomes a screen you can open.
+const NAMES = { 'app-blood': 'Blood test done: a first range', 'app-katie': 'What his daughter Katie sees' };
+const marks = [], walk = document.createTreeWalker(deck, NodeFilter.SHOW_COMMENT);
+while (walk.nextNode()) if (/^[a-z]+-[a-z0-9]+(\||$)/.test(walk.currentNode.data)) marks.push(walk.currentNode);
+for (const m of marks) {
+  const [file, cap, cls] = m.data.split('|'), name = cap || NAMES[file];
+  const b = document.createElement('button'), im = new Image();
+  b.type = 'button'; b.className = 'shot'; b.dataset.name = name; b.setAttribute('aria-label', 'Zoom in: ' + name);
+  if (m.parentNode.closest('.wall')) im.loading = 'lazy';
+  im.src = 'img/' + file + '.webp'; im.alt = ''; b.append(im);
+  if (!cap || cls === 'bare') { m.replaceWith(b); continue; }
+  const f = document.createElement('figure'), c = document.createElement('figcaption');
+  c.textContent = cap; if (cls) f.className = cls; f.append(b, c); m.replaceWith(f);
+}
+
+// ---- Moving through the deck
+let at = 0;
+const show = (i) => {
+  at = i; $('count').textContent = `${i + 1} / ${slides.length}`;
+  $('prev').disabled = !i; $('next').disabled = i === slides.length - 1;
+  slides.forEach((s, n) => { s.inert = n !== i; });
+  const secs = [...document.querySelectorAll('.sec')];
+  let cur = null; for (const s of secs) if (slides.findIndex((x) => x.id === s.dataset.to) <= i) cur = s;
+  secs.forEach((s) => (s === cur ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current')));
+  if (location.hash.slice(1) !== slides[i].id) history.replaceState(null, '', '#' + slides[i].id);
+  if (i < 3 && !$('proto').src) $('proto').src = '../prototype/index.html';
+};
+let aim = null; // where a button or key is taking us, so passing slides don't count
+const go = (i, jump) => {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  aim = i; show(i);
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: jump || calm ? 'instant' : 'smooth' });
+};
+const to = (id, jump) => { const i = slides.findIndex((s) => s.id === id); if (i >= 0) go(i, jump); };
+let rest;
+deck.addEventListener('scroll', () => {
+  clearTimeout(rest);
+  rest = setTimeout(() => { const i = Math.round(deck.scrollLeft / deck.clientWidth); aim = null; if (i !== at) show(i); }, 120);
+});
+$('prev').addEventListener('click', () => go(at - 1));
+$('next').addEventListener('click', () => go(at + 1));
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) to(b.dataset.to, true); });
+addEventListener('hashchange', () => to(location.hash.slice(1), true));
+// the stage buttons on the last slide
+const wall = $('screens'), top = wall.querySelector('.top'), tabs = [...wall.querySelectorAll('[data-g]')];
+const spot = () => { let on = 0; tabs.forEach((t, i) => { if ($('g' + i).offsetTop - top.offsetHeight - 40 <= wall.scrollTop) on = i; }); if (wall.scrollTop && wall.scrollTop + wall.clientHeight >= wall.scrollHeight - 4) on = tabs.length - 1; tabs.forEach((t, i) => (i === on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'))); };
+tabs.forEach((t, i) => t.addEventListener('click', () => wall.scrollTo({ top: $('g' + i).offsetTop - top.offsetHeight, behavior: calm ? 'instant' : 'smooth' })));
+wall.addEventListener('scroll', spot); spot();
+let wide = 0;
+const fit = new ResizeObserver(() => { if (deck.clientWidth !== wide) { wide = deck.clientWidth; deck.scrollTo({ left: at * wide, behavior: 'instant' }); } });
+fit.observe(deck);
+if (document.fullscreenEnabled) $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}));
+else $('full').hidden = true, $('full').style.display = 'none';
+
+// ---- Zooming in on a screen
+const zoom = $('zoom'), view = $('view'), big = $('big');
+let set = [], n = 0, x = 0, y = 0, k = 1, base = 1, from = null;
+const place = () => {
+  const W = view.clientWidth, H = view.clientHeight, w = big.naturalWidth * k, h = big.naturalHeight * k;
+  x = w <= W ? (W - w) / 2 : Math.min(24, Math.max(W - w - 24, x));
+  y = h <= H ? (H - h) / 2 : Math.min(24, Math.max(H - h - 24, y));
+  big.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+  big.style.borderRadius = 20 / k + 'px';
+  view.classList.toggle('in', k > base * 1.01);
+  $('pc').textContent = Math.round((k / base) * 100) + '%';
+};
+const reset = () => { if (!big.naturalWidth) return; base = Math.min((view.clientHeight - 48) / big.naturalHeight, (view.clientWidth - 32) / big.naturalWidth); k = base; place(); };
+const scale = (to, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => {
+  to = Math.max(base, Math.min(base * 8, to));
+  x = cx - ((cx - x) * to) / k; y = cy - ((cy - y) * to) / k; k = to; place();
+};
+const pick = (i) => {
+  n = (i + set.length) % set.length;
+  big.src = set[n].querySelector('img').src; $('cap').textContent = set[n].dataset.name; big.alt = set[n].dataset.name;
+  $('zp').disabled = $('zn').disabled = set.length < 2;
+  big.decode().then(reset, reset);
+};
+deck.addEventListener('click', (e) => {
+  const b = e.target.closest('.shot'); if (!b) return;
+  from = b; set = [...b.closest('.slide').querySelectorAll('.shot')]; zoom.showModal(); pick(set.indexOf(b));
+});
+zoom.addEventListener('close', () => { if (from) from.focus({ preventScroll: true }); });
+$('zx').addEventListener('click', () => zoom.close());
+$('zp').addEventListener('click', () => pick(n - 1));
+$('zn').addEventListener('click', () => pick(n + 1));
+$('zi').addEventListener('click', () => scale(k * 1.5));
+$('zo').addEventListener('click', () => scale(k / 1.5));
+view.addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || k <= base * 1.01 || !e.shiftKey && Math.abs(e.deltaY) >= 40 && !e.deltaX) scale(k * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX, e.clientY); else { x -= e.deltaX; y -= e.deltaY; place(); } }, { passive: false });
+const pts = new Map(); let moved = 0, gap = 0;
+view.addEventListener('pointerdown', (e) => { view.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 1) moved = 0; gap = 0; });
+view.addEventListener('pointermove', (e) => {
+  const p = pts.get(e.pointerId); if (!p) return;
+  pts.set(e.pointerId, e);
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (gap) scale((k * d) / gap, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+    gap = d; moved = 99; return;
+  }
+  const dx = e.clientX - p.clientX, dy = e.clientY - p.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  if (k > base) { x += dx; y += dy; place(); }
+});
+view.addEventListener('pointerup', (e) => {
+  pts.delete(e.pointerId); gap = 0;
+  if (pts.size || moved > 6) return;
+  if (k > base * 1.01) { k = base; place(); } else scale(Math.max(base * 2.2, (Math.min(view.clientWidth - 48, 760)) / big.naturalWidth), e.clientX, e.clientY);
+});
+view.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); gap = 0; });
+addEventListener('resize', () => { if (zoom.open) reset(); });
+
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (zoom.open) {
+    if (step) { e.preventDefault(); pick(n + step); }
+    if (e.key === '+' || e.key === '=') scale(k * 1.5);
+    if (e.key === '-') scale(k / 1.5);
+    if (e.key === '0') reset();
+    return;
+  }
+  if (step) { e.preventDefault(); go(at + step); }
+  if (e.key === 'Home') go(0, true);
+  if (e.key === 'End') go(slides.length - 1, true);
+});
+
+show(Math.max(0, slides.findIndex((s) => '#' + s.id === location.hash)));
+}
+</script>
+</body>
+</html>
