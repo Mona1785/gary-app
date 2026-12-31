@@ -160,7 +160,12 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
  .side{height:300px}.side .shot{width:44%}.cta{width:100%;justify-content:center;font-size:19px}
  #tools .z{display:none}
 }
-@media(prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}}
+#more{position:fixed;left:0;right:0;bottom:var(--bar);padding:110px var(--pad) 14px;display:flex;justify-content:flex-end;background:linear-gradient(transparent,var(--ink) 72%);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#more.on{opacity:1;visibility:visible}
+#more button{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--lime);font:inherit;font-size:18px;cursor:pointer}
+#more svg{width:22px;height:22px;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#more svg{animation:none}.shot{transition:none}.shot:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -245,6 +250,7 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
  <div class="group" id="g7"><h3>Retest</h3><div class="wall"><!--app-retest|New BioAge--><!--x-why|Why 60?--><!--x-chol|Cholesterol now--><!--x-sugar|Blood sugar now--><!--x-inflam|Inflammation now--><!--x-focus|What next?--><!--x-picked|Next focus chosen--><!--x-plan|Next 6 months--><!--x-calls|Retest call--></div></div>
 </section>
 </main>
+<div id="more"><button type="button">Scroll down to see all of the screens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button></div>
 
 <nav id="bar" aria-label="Slides">
  <button type="button" class="sec" data-to="prototype">Solution</button>
@@ -296,6 +302,7 @@ const pages = slides.map((s, i) => { const b = document.createElement('button');
 const show = (i) => {
   at = i; $('count').textContent = `${i + 1} / ${slides.length}`;
   pages.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  $('more').classList.toggle('on', slides[i].id === 'screens' && $('screens').scrollTop < 8);
   $('prev').disabled = !i; $('next').disabled = i === slides.length - 1;
   slides.forEach((s, n) => { s.inert = n !== i; });
   const secs = [...document.querySelectorAll('.sec')];
@@ -325,6 +332,9 @@ const wall = $('screens'), top = wall.querySelector('.top'), tabs = [...wall.que
 const spot = () => { let on = 0; tabs.forEach((t, i) => { if ($('g' + i).offsetTop - top.offsetHeight - 40 <= wall.scrollTop) on = i; }); if (wall.scrollTop && wall.scrollTop + wall.clientHeight >= wall.scrollHeight - 4) on = tabs.length - 1; tabs.forEach((t, i) => (i === on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'))); };
 tabs.forEach((t, i) => t.addEventListener('click', () => wall.scrollTo({ top: $('g' + i).offsetTop - top.offsetHeight, behavior: calm ? 'instant' : 'smooth' })));
 wall.addEventListener('scroll', spot); spot();
+// the scroll hint goes as soon as they scroll
+wall.addEventListener('scroll', () => { if (wall.scrollTop >= 8) $('more').classList.remove('on'); });
+$('more').firstElementChild.addEventListener('click', () => wall.scrollBy({ top: wall.clientHeight * 0.7, behavior: calm ? 'instant' : 'smooth' }));
 let wide = 0;
 const fit = new ResizeObserver(() => { if (deck.clientWidth !== wide) { wide = deck.clientWidth; deck.scrollTo({ left: at * wide, behavior: 'instant' }); } });
 fit.observe(deck);
