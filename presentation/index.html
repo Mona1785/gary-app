@@ -143,7 +143,7 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 @media(max-width:900px){#bar{padding:0 12px;gap:2px}#bar .sec{padding:0 8px;font-size:14px}h2{font-size:clamp(26px,3.7vw,60px)}.wall{--w:calc((100vw - 2*var(--pad) - 5*16px - 1px)/6);grid-template-columns:repeat(6,var(--w))}}
 @media(max-width:860px){#bar button.sec{display:none}}
 @media(max-width:680px){
- #bar{padding:0 10px}#bar .sp,#bar #full{display:none}
+ #bar{padding:0 10px}#bar .sp{display:none}
  #pages{flex:1;margin:0}#bar #pages button{flex:1;width:auto}
  #start{flex-direction:column;justify-content:flex-start;align-items:flex-start}
  #start div{flex:none}
@@ -255,7 +255,6 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
  <span class="sp"></span>
  <output id="count"></output>
  <div id="pages" role="group" aria-label="Go to a slide"></div>
- <button type="button" class="go" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
  <button type="button" class="go" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
  <button type="button" class="go next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
@@ -329,8 +328,6 @@ wall.addEventListener('scroll', spot); spot();
 let wide = 0;
 const fit = new ResizeObserver(() => { if (deck.clientWidth !== wide) { wide = deck.clientWidth; deck.scrollTo({ left: at * wide, behavior: 'instant' }); } });
 fit.observe(deck);
-if (document.fullscreenEnabled) $('full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}));
-else $('full').hidden = true, $('full').style.display = 'none';
 
 // ---- Zooming in on a screen
 const zoom = $('zoom'), view = $('view'), big = $('big');
