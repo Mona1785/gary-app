@@ -73,11 +73,11 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
 }
 @media(min-width:640px) and (max-height:660px){
  #side h1{font-size:24px;margin:0}.lead{margin:0 0 8px;font-size:15px}
- #steps button{min-height:0;padding:2px 0;font-size:13px}#steps .now{padding:3px 0 5px}#steps .now button{font-size:18px}
+ #steps button{min-height:26px;padding:2px 0}#steps .now{padding:3px 0 6px}#steps .now button{font-size:18px}
  .nav{margin-top:8px}.nav button{min-height:40px}
  #stage{padding-block:8px}
 }
-/* the list beside the phone: a heading, a gap, then steps that look like buttons */
+/* the list beside the phone, and the arrow */
 #point{position:absolute;z-index:3;pointer-events:none;overflow:visible}
 #point[hidden]{display:none}
 #point path{fill:none;stroke:#FF7A3D;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -88,28 +88,13 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
  #side{display:flex;flex-direction:column;align-self:stretch;justify-content:center}
  #side h1{margin:0 0 10px}
  .lead{margin:0 0 clamp(20px,5.6vh,60px);font-size:18px;line-height:1.35;font-weight:500;text-wrap:pretty}
- #steps{border:0;display:grid;gap:5px}
- #steps li,#steps .now{border:0;padding:0}
- #steps button{min-height:36px;padding:4px 12px;border:1.5px solid #19232433;border-radius:12px;background:#ffffff8c;color:#192324;font-weight:500;font-size:15px;gap:12px}
- #steps button::after{content:'';flex:none;width:7px;height:7px;margin-left:auto;border:solid #192324;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s ease}
- #steps button:hover{background:#fff;border-color:#192324}
- #steps button:hover::after{transform:translateX(3px) rotate(45deg)}
- #steps .now{background:#192324;color:#fff;border-radius:14px;padding:4px 0 10px}
- #steps .now button{border-color:transparent;background:none;color:#fff;font-size:19px;min-height:34px}
- #steps .now button::after{display:none}
- #steps .now i{background:#EBFFAB;box-shadow:none}
- #steps .now p{padding:0 12px 0 38px;font-size:15px;line-height:1.3;color:#D6DED9}
  .nav{margin-top:14px}.nav button{min-height:40px;font-size:15px}
 }
 @media(min-width:640px) and (max-height:780px){
- #steps{gap:4px}#steps button{min-height:31px;padding:2px 12px;font-size:14px}
- #steps .now{padding:2px 0 8px}#steps .now button{font-size:18px;min-height:30px}
  .lead{font-size:16px}
 }
 @media(min-width:640px) and (max-height:660px){
  #side h1{margin:0 0 4px}.lead{font-size:15px;margin-bottom:16px}
- #steps{gap:3px}#steps button{min-height:25px;padding:0 10px;font-size:13px;border-radius:8px}
- #steps .now{padding:1px 0 5px}#steps .now button{font-size:16px;min-height:25px}#steps .now p{font-size:13px}
  .nav{margin-top:8px}.nav button{min-height:34px;font-size:14px}
 }
 /* the app screens */
