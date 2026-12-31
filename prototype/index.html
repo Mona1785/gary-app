@@ -24,10 +24,6 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
 #steps .now i{width:14px;height:14px;margin:0;border:0;background:#192324;box-shadow:0 0 0 3px #EBFFAB,0 0 0 5px #192324}
 #steps .now button{color:#192324;font:500 22px/1.2 'Schibsted Grotesk',system-ui,sans-serif}
 #steps p{margin:0;padding:0 0 0 28px;font-size:15px}
-.nav{display:flex;gap:10px;margin-top:22px}
-.nav button{min-height:48px;padding:0 18px;border:1.5px solid #192324;border-radius:24px;background:none;color:#192324;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
-.nav .next{background:#192324;color:#fff;flex:1}
-.nav button:disabled{opacity:.35;cursor:default}
 #stage button:focus-visible{outline:3px solid #2F6FDE;outline-offset:2px}
 #caption,#jump{display:none}
 /* the iPhone */
@@ -44,12 +40,10 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
  #side h1,.lead,#steps{display:none}
  #jump{display:block;order:0;max-width:100%;min-height:44px;padding:0 8px;border:1.5px solid #192324;border-radius:22px;background:none;color:inherit;text-align:center;text-align-last:center;font:500 17px 'Schibsted Grotesk',system-ui,sans-serif}
  #fit{order:1}
- .nav{order:2;margin:0;width:100%;max-width:420px}
 }
 @media(min-width:640px) and (max-width:899px){
  #stage{grid-template-columns:minmax(0,380px) auto;gap:28px;padding-inline:20px}
  #side h1{font-size:28px}#steps .now button{font-size:19px}
- .nav{gap:8px}.nav button{padding:0 14px;font-size:15px}
 }
 /* the app's top bar: the page title replaces the confidence label once you scroll */
 .nt,.nc{transition:opacity .2s ease,transform .2s ease,visibility .2s}
@@ -63,18 +57,15 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
 .panel{user-select:none;-webkit-user-select:none;box-shadow:0 60px 0 -24px #F9F9F7,0 -10px 40px rgba(0,0,0,.22)}
 @media(min-width:640px) and (max-height:900px){
  #side h1{font-size:32px}
- .nav{margin-top:16px}
 }
 @media(min-width:640px) and (max-height:780px){
  #stage{padding-block:12px}
  #side h1{font-size:28px}
  #steps button{min-height:30px;padding:2px 0}#steps .now{padding:5px 0 7px}#steps .now button{font-size:20px}
- .nav{margin-top:12px}.nav button{min-height:44px}
 }
 @media(min-width:640px) and (max-height:660px){
  #side h1{font-size:24px;margin:0}.lead{margin:0 0 8px;font-size:15px}
  #steps button{min-height:26px;padding:2px 0}#steps .now{padding:3px 0 6px}#steps .now button{font-size:18px}
- .nav{margin-top:8px}.nav button{min-height:40px}
  #stage{padding-block:8px}
 }
 /* the list beside the phone, and the arrow */
@@ -88,14 +79,12 @@ body{margin:0;min-height:100%;color-scheme:light;background:#EBFFAB;color:#19232
  #side{display:flex;flex-direction:column;align-self:stretch;justify-content:center}
  #side h1{margin:0 0 10px}
  .lead{margin:0 0 clamp(20px,5.6vh,60px);font-size:18px;line-height:1.35;font-weight:500;text-wrap:pretty}
- .nav{margin-top:14px}.nav button{min-height:40px;font-size:15px}
 }
 @media(min-width:640px) and (max-height:780px){
  .lead{font-size:16px}
 }
 @media(min-width:640px) and (max-height:660px){
  #side h1{margin:0 0 4px}.lead{font-size:15px;margin-bottom:16px}
- .nav{margin-top:8px}.nav button{min-height:34px;font-size:14px}
 }
 /* the app screens */
 button{-webkit-tap-highlight-color:transparent;transition:transform .15s ease,opacity .15s ease}
@@ -251,7 +240,6 @@ button:active{transform:scale(.97)}
   <p id="caption"></p>
   <ol id="steps"></ol>
   <select id="jump" aria-label="Jump to a moment in Gary’s story"></select>
-  <div class="nav"><button type="button" id="restart">Restart</button></div>
  </div>
  <div id="fit"><div id="phone">
   <span class="key" style="left:-3px;top:118px;height:32px"></span><span class="key" style="left:-3px;top:178px;height:62px"></span><span class="key" style="left:-3px;top:254px;height:62px"></span><span class="key" style="right:-3px;top:206px;height:98px"></span>
@@ -1329,12 +1317,13 @@ const size = () => {
   $('fit').style.setProperty('--s', Math.max(0.5, Math.min(1, room / 872, (innerWidth - side) / 418)));
 };
 size(); addEventListener('resize', size);
+if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') history.replaceState(null, '', location.pathname + location.search);
 render(h(App), $('screen'));
-const restart = () => { clearTimeout(app.t); app.drop(); history.replaceState(null, '', location.pathname + location.search); render(null, $('screen')); render(h(App), $('screen')); };
-$('restart').addEventListener('click', restart);
-$('jump').addEventListener('change', (e) => app.go(+e.target.value));
+// the first step, or a reload, starts the whole story afresh
+const restart = () => { clearTimeout(app.t); clearTimeout(auto); app.drop(); history.replaceState(null, '', location.pathname + location.search); render(null, $('screen')); render(h(App), $('screen')); };
+$('jump').addEventListener('change', (e) => { clearTimeout(auto); if (+e.target.value) app.go(+e.target.value); else restart(); });
 let auto; // a step picked from the list shows its title for two seconds, then opens by itself
-$('steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; if (i === app.state.at) app.jump(i); else if (i === app.to && app.state.between) app.land(); else { app.go(i); clearTimeout(auto); auto = setTimeout(() => { if (app.to === i && app.state.between) app.land(); }, 2000); } } });
+$('steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; if (!i) restart(); else if (i === app.state.at) app.jump(i); else if (i === app.to && app.state.between) app.land(); else { app.go(i); clearTimeout(auto); auto = setTimeout(() => { if (app.to === i && app.state.between) app.land(); }, 2000); } } });
 const back = () => app.jump(app.state.between ? app.state.at : app.state.at - 1);
 const next = () => (app.state.between ? app.land() : app.go(app.state.at + 1));
 // the arrow points at Sign in for as long as the first screen is showing
